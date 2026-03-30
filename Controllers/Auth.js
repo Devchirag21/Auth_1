@@ -9,7 +9,7 @@ exports.signup = async (req,res) => {
         //get data
         const {name,email,password,role} = req.body;
         //check for user
-        const existingUser = await User.find({email});
+        const existingUser = await User.findOne({email});
         console.log("Existing User:", existingUser);
         if(existingUser){
             return res.status(400).json({
@@ -33,7 +33,7 @@ exports.signup = async (req,res) => {
         //create user
 
         const user =  await User.create({
-            name,email,passwoed:hashedPassword,role
+            name,email,password:hashedPassword,role
         })
 
         return res.status(200).json({
